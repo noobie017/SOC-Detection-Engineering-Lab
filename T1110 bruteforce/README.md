@@ -1,44 +1,69 @@
- # Atomic Red Team – T1110 Brute Force Detection with Wazuh
+# Atomic Red Team – T1110.001 Brute Force Detection with Wazuh
 
 ## Overview
 
-This repository / exercise documents a controlled adversary simulation using **Atomic Red Team** to execute MITRE ATT&CK technique **T1110.001 (Brute Force: Password Guessing)** against a Windows 10 host, 
-followed by successful detection and alerting in **Wazuh SIEM**.
+This exercise simulates a password-guessing attack against a Windows 10 endpoint using Atomic Red Team.
 
-The goal of this exercise is to validate detection capabilities for credential access attacks that generate high-frequency Windows Security Event ID 4625 (failed logon attempts).
-
----
+The objective is to generate failed logon events (Windows Security Event ID 4625), monitor the activity through Wazuh, and evaluate detection capabilities.
 
 ## Environment
 
-| Component              | Details                                      |
-|------------------------|----------------------------------------------|
-| Target Host            | Windows 10 (`windows10`)                     |
-| IP Address             | 192.168.175.131                              |
-| Atomic Red Team Path   | `C:\AtomicRedTeam`                           |
-| SIEM                   | Wazuh                                        |
-| Detection Index        | `wazuh-alerts*` / `wazuh-archives*`          |
-| Technique              | T1110 / T1110.001 – Password Guessing        |
-| Tactic                 | Credential Access (TA0006)                   |
-
----
+| Component | Details |
+|---|---|
+| Target | Windows 10 (`windows10`) |
+| Target IP | `192.168.175.131` |
+| SIEM | Wazuh |
+| Attack Framework | Atomic Red Team |
+| MITRE ATT&CK | T1110.001 – Password Guessing |
+| Tactic | Credential Access (TA0006) |
 
 ## Prerequisites
 
-- Atomic Red Team installed on the target Windows host
-- PowerShell running as **Administrator**
-- Wazuh agent installed and reporting to the Wazuh manager
-- Windows Security auditing enabled for logon events
+- Atomic Red Team installed.
+- PowerShell running as Administrator.
+- Wazuh agent installed and connected.
+- Windows Security logon auditing enabled.
 
----
+## Execution
 
-## Execution Steps
+### 1. Load Atomic Red Team
 
-### 1. Load Atomic Red Team Module
+Open an elevated PowerShell session:
 
-powershell
+```powershell
 cd C:\AtomicRedTeam
+
 Import-Module .\invoke-atomicredteam\Invoke-AtomicRedTeam.psd1 -Force
-2. Execute the Test
-powershell    
+```
+
+### 2. Execute the Atomic Test
+
+```powershell
 Invoke-AtomicTest T1110.001 -TestNumbers 1
+```
+
+### 3. Verify Execution
+
+Check the Atomic Red Team output and Windows Security logs to determine whether the test executed successfully.
+
+Look for failed logon events:
+
+- Event ID: 4625
+- Log: Windows Security
+- Purpose: Failed logon attempts
+
+### 4. Wazuh Detection
+
+Check whether the generated Windows events were forwarded to Wazuh and whether an existing or custom detection rule generated an alert.
+
+Record:
+
+- Wazuh rule ID.
+- Alert description.
+- Severity level.
+- Event timestamp.
+- Source and target account information, where available.
+
+## Conclusion
+
+This exercise demonstrates how password-guessing activity can generate Windows security telemetry and how Wazuh can be used to monitor, investigate, and detect suspicious authentication activity.
