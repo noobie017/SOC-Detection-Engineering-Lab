@@ -1,0 +1,11 @@
+MITRE ATT&CK Discovery 
+
+T1059.003 Windows Command Shell
+
+CMD
+
+whoami
+hostname
+ipconfig /all
+net user
+net localgroup administrators
