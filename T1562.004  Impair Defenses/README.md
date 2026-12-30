@@ -12,3 +12,6 @@ This executed the underlying command:
 
 cmd
 netsh advfirewall set allprofiles state off
+
+INCOMPLETE
+
