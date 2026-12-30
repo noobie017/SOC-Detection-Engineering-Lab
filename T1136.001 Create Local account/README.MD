@@ -17,3 +17,5 @@ On Windows systems, local accounts can commonly be created using:
 These accounts may provide an additional way to access a compromised system, even if other access methods become unavailable.
 
 **Detection focus:** Monitor Windows Security Event ID **4720**, which records the creation of a user account. Correlate this event with process creation and command execution logs where available to investigate potentially unauthorized account creation.
+
+INCOMPELETE 
